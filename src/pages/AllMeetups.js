@@ -22,11 +22,17 @@ const DUMMY_DATA = [
 ];
 
 const AllMeetups = () => {
+  fetch("https://meetup-5b824-default-rtdb.firebaseio.com/meetup.json")
+    .then((response) => response.json())
+    .then((data) => {
+      console.log("request data:", data);
+    });
   return (
     <div>
       <h1>All Meetups</h1>
       <section>
         <MeetupList meetups={DUMMY_DATA} />
+        {/* <MeetupList meetups={newData} /> */}
       </section>
     </div>
   );
