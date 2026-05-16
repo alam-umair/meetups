@@ -6,9 +6,12 @@ const FavouriteContext = createContext({
   addFavourites: (favouriteMeetup) => {},
   removeFavourites: (meetupId) => {},
   itemIsFavourite: (meetupId) => {},
+  toggleTheme: (theme) => {},
+  newTheme: "Light",
 });
 export const FavouriteContextProvider = (props) => {
   const [userFavourites, setUserFavourites] = useState([]);
+  const [theme, setTheme] = useState("Light");
 
   const addFavouriteHandler = (favouriteMeetup) => {
     setUserFavourites((prevUserFavourite) => {
@@ -23,7 +26,11 @@ export const FavouriteContextProvider = (props) => {
   };
 
   const itemIsFavouriteHandler = (meetupId) => {
-    return userFavourites.some((meetup) => meetup.id == meetupId);
+    return userFavourites.some((meetup) => meetup.id === meetupId);
+  };
+
+  const changeThemeHandler = () => {
+    setTheme((prev) => (prev === "Light" ? "Dark" : "Light"));
   };
 
   const context = {
@@ -32,6 +39,8 @@ export const FavouriteContextProvider = (props) => {
     addFavourites: addFavouriteHandler,
     removeFavourites: removeFavouriteHandler,
     itemIsFavourite: itemIsFavouriteHandler,
+    toggleTheme: changeThemeHandler,
+    newTheme: theme === "Light" ? "Dark" : "Light",
   };
 
   return (

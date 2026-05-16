@@ -45,3 +45,29 @@
   padding: 0 1rem;
   margin-left: 0.5rem;
 }
+.nav {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  align-items: center;
+}
+.btn {
+  padding: 0.7rem 1.2rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  background-color: #114f0d;
+  color: white;
+}
+
+.btn:hover {
+  background-color: #14600f;
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}

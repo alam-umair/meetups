@@ -11,24 +11,29 @@ const MainNavigation = () => {
   return (
     <header className={classes.header}>
       <div className={classes.logo}>Meetups</div>
-      <nav>
-        <ul>
-          <li>
-            <Link to="/"> All Meetups</Link>
-          </li>
-          <li>
-            <Link to="/new-meetups"> Add New Meetups</Link>
-          </li>
-          <li>
-            <Link to="/favourites">
-              Favourites
-              <span className={classes.badge}>
-                {favouriteCtx.numberOfUserFavourite}
-              </span>
-            </Link>
-          </li>
-        </ul>
-      </nav>
+      <div className={classes.nav}>
+        <nav>
+          <ul>
+            <li>
+              <Link to="/"> All Meetups</Link>
+            </li>
+            <li>
+              <Link to="/new-meetups"> Add New Meetups</Link>
+            </li>
+            <li>
+              <Link to="/favourites">
+                Favourites
+                <span className={classes.badge}>
+                  {favouriteCtx.numberOfUserFavourite}
+                </span>
+              </Link>
+            </li>
+          </ul>
+        </nav>
+        <button onClick={favouriteCtx.toggleTheme} className={classes.btn}>
+          {favouriteCtx.newTheme}
+        </button>
+      </div>
     </header>
   );
 };
