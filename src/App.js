@@ -1,5 +1,4 @@
 import { Routes, Route } from "react-router-dom";
-
 import AllMeetups from "./pages/AllMeetups";
 import NewMeetups from "./pages/NewMeetups";
 import Favourites from "./pages/Favourites";

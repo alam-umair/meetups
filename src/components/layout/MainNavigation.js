@@ -15,7 +15,10 @@ const MainNavigation = () => {
             <Link to="/new-meetups"> Add New Meetups</Link>
           </li>
           <li>
-            <Link to="/favourites"> Favourites</Link>
+            <Link to="/favourites">
+              Favourites
+              <span class={classes.badge}>0</span>
+            </Link>
           </li>
         </ul>
       </nav>
