@@ -9,6 +9,7 @@ const MeetupList = ({ meetups }) => {
           <ul className={classes.list} key={item.id}>
             {
               <MeetupItem
+                id={item.id}
                 title={item.title}
                 description={item.description}
                 image={item.image}

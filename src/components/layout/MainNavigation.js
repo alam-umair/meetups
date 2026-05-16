@@ -2,7 +2,12 @@ import { Link } from "react-router-dom";
 
 import classes from "./MainNavigation.module.css";
 
+import { useContext } from "react";
+import FavouriteContext from "../../store/favourites-context";
+
 const MainNavigation = () => {
+  const favouriteCtx = useContext(FavouriteContext);
+
   return (
     <header className={classes.header}>
       <div className={classes.logo}>Meetups</div>
@@ -17,7 +22,9 @@ const MainNavigation = () => {
           <li>
             <Link to="/favourites">
               Favourites
-              <span class={classes.badge}>0</span>
+              <span className={classes.badge}>
+                {favouriteCtx.numberOfUserFavourite}
+              </span>
             </Link>
           </li>
         </ul>

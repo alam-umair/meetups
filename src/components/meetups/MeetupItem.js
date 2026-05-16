@@ -1,7 +1,31 @@
 import classes from "./MeetupItem.module.css";
 import Card from "../UI/Card";
 
-const MeetupItem = ({ title, image, description, address }) => {
+import { useContext } from "react";
+import FavouriteContext from "../../store/favourites-context";
+
+const MeetupItem = ({ id, title, image, description, address }) => {
+  const favouriteCtx = useContext(FavouriteContext);
+
+  const favouriteItem = favouriteCtx.itemIsFavourite(id);
+
+  const addToFavouriteHandler = () => {
+    if (favouriteItem) {
+      favouriteCtx.removeFavourites({
+        id: id,
+      });
+    } else {
+      favouriteCtx.addFavourites({
+        id: id,
+        title: title,
+        image: image,
+        description: description,
+        address: address,
+      });
+    }
+    console.log("id:", id);
+  };
+
   return (
     <li className={classes.item}>
       <Card>
@@ -14,7 +38,9 @@ const MeetupItem = ({ title, image, description, address }) => {
           <p>{description}</p>
         </div>
         <div className={classes.actions}>
-          <button>Add To Favourites</button>
+          <button onClick={addToFavouriteHandler}>
+            {favouriteItem ? "Remove from favourites" : "Add To Favourites"}
+          </button>
         </div>
       </Card>
     </li>
